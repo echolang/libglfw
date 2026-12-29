@@ -103,7 +103,7 @@ if ($args->help) {
     std::env::exit(0);
 }
 
-string $header = guard std::io::readfile($args->header) else ($e) {
+string $header = guard std::fs::readfile($args->header) else ($e) {
     die($e->message());
 }
 
@@ -121,7 +121,7 @@ emit::Emitted $em = guard emit::emit_module($m, $banner) else ($e) {
 }
 
 if ($args->check) {
-    string $have = guard std::io::readfile($args->out) else ($e) {
+    string $have = guard std::fs::readfile($args->out) else ($e) {
         die("{$args->out} is missing or unreadable ({$e->message()}); rerun generate");
     }
 
@@ -133,7 +133,7 @@ if ($args->check) {
     std::env::exit(0);
 }
 
-result<usize, std::io::ioerror> $wrote = std::io::writefile($args->out, $em->source);
+result<usize, std::io::ioerror> $wrote = std::fs::writefile($args->out, $em->source);
 
 if ($wrote->failed()) {
     die($wrote->failure()->message());

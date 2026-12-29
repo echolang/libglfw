@@ -6,7 +6,7 @@ const string GLFW3_H = 'third_party/glfw/include/GLFW/glfw3.h';
 
 function load_scan() : glfwgen::header::Scan
 {
-    string $src = guard std::io::readfile(GLFW3_H) else ($e) {
+    string $src = guard std::fs::readfile(GLFW3_H) else ($e) {
         die($e->message());
     }
 
@@ -19,7 +19,7 @@ function load_scan() : glfwgen::header::Scan
 
 function load_model() : glfwgen::model::Model
 {
-    string $src = guard std::io::readfile(GLFW3_H) else ($e) {
+    string $src = guard std::fs::readfile(GLFW3_H) else ($e) {
         die($e->message());
     }
 
@@ -180,7 +180,7 @@ test generated_source_matches_committed
         die($e);
     }
 
-    string $have = guard std::io::readfile('src/glfw.eco') else ($e) {
+    string $have = guard std::fs::readfile('src/glfw.eco') else ($e) {
         die($e->message());
     }
 
