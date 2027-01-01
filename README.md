@@ -9,7 +9,7 @@ The surface is GLFW's, with Echo names. If you know `glfwCreateWindow`, you know
 From your project directory:
 
 ```bash
-epm add echolang/libglfw --git https://github.com/echolang/libglfw --range ^0.1
+epm add echolang/libglfw
 ```
 
 That writes a `#[requires:]` line and vendors the sources. Echo sees the `glfw` namespace as soon as the module loads.
@@ -17,7 +17,7 @@ That writes a `#[requires:]` line and vendors the sources. Echo sees the `glfw` 
 libglfw does not depend on [libopengl](https://github.com/echolang/libopengl). Add that one too if you draw:
 
 ```bash
-epm add echolang/libopengl --git https://github.com/echolang/libopengl --range ^0.1
+epm add echolang/libopengl
 ```
 
 The module builds on Darwin, Linux (X11), and Windows. On Linux you need the X11 and GL headers to compile. Wayland is not supported.
